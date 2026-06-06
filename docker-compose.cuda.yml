@@ -1,0 +1,17 @@
+services:
+  llama-cpp:
+    image: ${LLAMA_CPP_CUDA_IMAGE:-ghcr.io/ggml-org/llama.cpp:server-cuda}
+    gpus: all
+    environment:
+      NVIDIA_VISIBLE_DEVICES: ${NVIDIA_VISIBLE_DEVICES:-all}
+      NVIDIA_DRIVER_CAPABILITIES: ${NVIDIA_DRIVER_CAPABILITIES:-compute,utility}
+    command:
+      - -m
+      - "${MODEL_PATH:-/models/qwen3-4b-q4_k_m.gguf}"
+      - --port
+      - "8080"
+      - -c
+      - "${CONTEXT_SIZE:-32768}"
+      - -ngl
+      - "${GPU_LAYERS:-999}"
+      - --jinja

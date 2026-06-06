@@ -1,0 +1,21 @@
+services:
+  llama-cpp:
+    image: ${LLAMA_CPP_IMAGE:-ghcr.io/ggml-org/llama.cpp:server}
+    container_name: ${CONTAINER_NAME:-llama-cpp-qwen-coder}
+    restart: unless-stopped
+    ports:
+      - "${LLAMA_HOST_PORT:-8080}:8080"
+    volumes:
+      - "${LLAMA_CACHE_DIR:-./cache}:/root/.cache"
+      - "${MODEL_DIR:-./models}:/models:ro"
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      LLAMA_ARG_HOST: 0.0.0.0
+    command:
+      - -m
+      - "${MODEL_PATH:-/models/qwen3-4b-q4_k_m.gguf}"
+      - --port
+      - "8080"
+      - -c
+      - "${CONTEXT_SIZE:-32768}"
+      - --jinja
